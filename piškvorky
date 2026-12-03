@@ -1,0 +1,149 @@
+#include <stdio.h>
+
+#define VYSKA 3
+#define SIRKA 3
+
+// Stvoreni Dreamlands
+void stvoreni(char dreamlands[VYSKA][SIRKA]) {
+    for (int i = 0; i < VYSKA; i++) {
+        for (int j = 0; j < SIRKA; j++) {
+            dreamlands[i][j] = '.';
+        }
+    }
+}
+
+// Zobrazeni Dreamlands
+void zjeveni(char dreamlands[VYSKA][SIRKA]) {
+    printf("\n  ");
+
+    for (int j = 0; j < SIRKA; j++) {
+        printf("%d ", j + 1);
+    }
+    printf("\n");
+
+    for (int i = 0; i < VYSKA; i++) {
+        printf("%d ", i + 1);
+
+        for (int j = 0; j < SIRKA; j++) {
+            printf("%c ", dreamlands[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+// Putovani snilka
+int putovani(char dreamlands[VYSKA][SIRKA], char dreamers) {
+    int vrstva, brana;
+
+    printf("\nNa tahu je Dreamer %c\n", dreamers);
+    printf("Zadej vrstvu a branu: ");
+
+    if (scanf("%d %d", &vrstva, &brana) != 2) {
+        printf("Neplatny vstup!\n");
+
+        int znak;
+        while ((znak = getchar()) != '\n' && znak != EOF) {
+        }
+
+        return 0;
+    }
+
+    vrstva--;
+    brana--;
+
+    if (vrstva < 0 || vrstva >= VYSKA ||
+        brana < 0 || brana >= SIRKA) {
+        printf("Tato brana neexistuje!\n");
+        return 0;
+    }
+
+    if (dreamlands[vrstva][brana] != '.') {
+        printf("Toto misto je jiz obsazeno!\n");
+        return 0;
+    }
+
+    dreamlands[vrstva][brana] = dreamers;
+    return 1;
+}
+
+// Kontrola osudu snilka
+int osud(char dreamlands[VYSKA][SIRKA], char dreamers) {
+
+    // Kontrola vrstev
+    for (int i = 0; i < VYSKA; i++) {
+        int shoda = 1;
+
+        for (int j = 0; j < SIRKA; j++) {
+            if (dreamlands[i][j] != dreamers) {
+                shoda = 0;
+            }
+        }
+
+        if (shoda == 1) {
+            return 1;
+        }
+    }
+
+    // Kontrola bran
+    for (int j = 0; j < SIRKA; j++) {
+        int shoda = 1;
+
+        for (int i = 0; i < VYSKA; i++) {
+            if (dreamlands[i][j] != dreamers) {
+                shoda = 0;
+            }
+        }
+
+        if (shoda == 1) {
+            return 1;
+        }
+    }
+
+    // Prvni uhlopricka
+    int shoda = 1;
+
+    for (int i = 0; i < VYSKA; i++) {
+        if (dreamlands[i][i] != dreamers) {
+            shoda = 0;
+        }
+    }
+
+    if (shoda == 1) {
+        return 1;
+    }
+
+
+
+    shoda = 1;
+
+    //druhá uhlopříčka
+    for(int i = 0; i < VYSKA; i++) {
+        if (dreamlands[i][SIRKA - 1 - i] != dreamers) {
+            shoda = 0;
+        };
+    }
+
+    if (shoda == 1) {
+        return 1;
+    }
+return 0;}
+
+
+// kontrola zaplnění dreamlands
+int probuzeni(char dreamlands[VYSKA][SIRKA]) {
+    for ( int i = 0; i < VYSKA; i++ ) {
+        for ( int j = 0; j < SIRKA; j++ ) {
+            if (dreamlands[i][j] != '.') {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
+int main() {
+    char dreamlands[VYSKA][SIRKA];
+    char dreamers = 'X';
+
+    stvoreni(dreamlands);
+}
