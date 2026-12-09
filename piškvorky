@@ -35,8 +35,8 @@ void zjeveni(char dreamlands[VYSKA][SIRKA]) {
 int putovani(char dreamlands[VYSKA][SIRKA], char dreamers) {
     int vrstva, brana;
 
-    printf("\nNa tahu je Dreamer %c\n", dreamers);
-    printf("Zadej vrstvu a branu: ");
+    printf("\nNa tahu je Hráč %c\n", dreamers);
+    printf("Zadej řádek a sloupec: ");
 
     if (scanf("%d %d", &vrstva, &brana) != 2) {
         printf("Neplatny vstup!\n");
@@ -146,4 +146,38 @@ int main() {
     char dreamers = 'X';
 
     stvoreni(dreamlands);
+    
+    printf("Piškvorky pro dva");
+    printf("Hráč X proti hráči O");
+    printf("Nechť vyhraje ten nejlepší ( also vím že piškvorky jsou solvnutá hra takže to skončí remizou pokud by hrály dva nejleší ale pst )");
+
+
+    while (1) {
+
+        zjeveni(dreamlands);
+
+        if (putovani(dreamlands, dreamers) == 0) {
+            continue;
+        }
+
+        if (osud(dreamlands, dreamers) == 1) {
+            zjeveni(dreamlands);
+            printf("\nHráč %c vyhrál. ( jako fakt? ) \n", dreamers);
+            break;
+        }
+
+        if (probuzeni(dreamlands) == 1) {
+            zjeveni(dreamlands);
+            printf("\nRemíza. ( Říkal sem to )\n");
+            break;
+        }
+
+        if (dreamers == 'X') {
+            dreamers = 'O';
+        } else {
+            dreamers = 'X';
+        }
+    }
+        
+        
 }
